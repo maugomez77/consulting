@@ -184,3 +184,5 @@ footer {
   .report-card { aspect-ratio: auto; }
   footer { flex-direction: column; gap: 10px; }
 }
+
+.link-row { display: flex; flex-wrap: wrap; gap: 12px; }
