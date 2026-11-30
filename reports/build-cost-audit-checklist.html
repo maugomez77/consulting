@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Build Cost Audit Checklist — Built from Source</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    color: #1b1725; background: #fcfbfe; font-size: 10.2pt; line-height: 1.42;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .page {
+    width: 210mm; height: 297mm; padding: 17mm 18mm 14mm; position: relative;
+    page-break-after: always; background: #fcfbfe; overflow: hidden;
+  }
+  .page:last-child { page-break-after: auto; }
+  .kicker { color: #6d28d9; font-size: 7.7pt; letter-spacing: 0.16em; font-weight: 700; text-transform: uppercase; margin-bottom: 4mm; }
+  h1 { font-size: 30pt; line-height: 1.02; letter-spacing: -0.03em; margin: 0 0 4mm; }
+  h2 { font-size: 16pt; line-height: 1.12; letter-spacing: -0.02em; margin: 0 0 3mm; }
+  p { margin: 0 0 2.6mm; }
+  .lede { font-size: 12.2pt; line-height: 1.38; color: #3d3550; margin-bottom: 4mm; }
+  .rule { height: 1.2mm; width: 34mm; background: #6d28d9; margin: 5mm 0 6mm; }
+  .intro { color: #4b445c; margin-bottom: 4mm; }
+  .item { display: flex; gap: 4mm; padding: 1.85mm 0 1.85mm; border-top: 0.3mm solid #e6e0f0; }
+  .item:first-of-type { border-top: 0; }
+  .num { width: 9mm; flex: none; color: #6d28d9; font-weight: 800; font-size: 10.5pt; }
+  .item h3 { margin: 0 0 0.55mm; font-size: 10.2pt; letter-spacing: -0.01em; }
+  .item p { margin: 0; color: #5a536b; font-size: 9.15pt; line-height: 1.32; }
+  .check { width: 4.2mm; height: 4.2mm; border: 0.35mm solid #b9a8d6; border-radius: 0.6mm; flex: none; margin-top: 0.8mm; }
+  .footer { position: absolute; left: 18mm; right: 18mm; bottom: 8mm; display: flex; justify-content: space-between; color: #8b8499; font-size: 7.6pt; letter-spacing: 0.04em; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; margin: 4mm 0 5mm; }
+  .stat { background: #f4f0fb; border: 0.3mm solid #e2d8f3; border-radius: 2mm; padding: 3mm; }
+  .stat strong { display: block; font-size: 16pt; letter-spacing: -0.03em; color: #5b21b6; }
+  .stat span { display: block; color: #5a536b; font-size: 8.6pt; margin-top: 1mm; }
+  table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 9.1pt; }
+  th { text-align: left; color: #6d28d9; font-size: 7.8pt; letter-spacing: 0.12em; text-transform: uppercase; padding: 2mm 2mm; border-bottom: 0.4mm solid #6d28d9; }
+  td { padding: 1.7mm 2mm; border-bottom: 0.3mm solid #e6e0f0; vertical-align: top; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .callout { background: #f4f0fb; border-left: 1.4mm solid #6d28d9; padding: 3.5mm 4.5mm; margin: 4mm 0; }
+  .callout strong { color: #5b21b6; }
+  .cta { background: #1b1725; color: #f6f2ff; border-radius: 2mm; padding: 4.5mm 5.5mm; margin-top: 4mm; }
+  .cta h2 { color: #fff; font-size: 13pt; margin-bottom: 1.5mm; }
+  .cta p { color: #cfc7e2; margin-bottom: 2mm; }
+  .cta a { color: #c4b5fd; text-decoration: none; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .small { font-size: 8.8pt; color: #6b647b; }
+  ul { margin: 0 0 2mm 4mm; padding: 0; }
+  li { margin: 1mm 0; }
+</style>
+</head>
+<body>
+
+<section class="page">
+  <div class="kicker">Built from Source · Free checklist</div>
+  <h1>Build Cost Audit Checklist</h1>
+  <p class="lede">Ten questions that find where the hours and money go — before you buy more CI minutes or a faster machine.</p>
+  <div class="rule"></div>
+  <p class="intro">Most “slow build” problems are work amplification, not CPU. This checklist is the same first pass I use on a build audit: measure the work, the amplification, and the rebuild cone before changing hardware.</p>
+
+  <div class="item"><div class="check"></div><div class="num">01</div><div><h3>Clean vs incremental</h3><p>What is the median and p95 wall clock for a clean build and a one-file change? Record both, not just the clean time.</p></div></div>
+  <div class="item"><div class="check"></div><div class="num">02</div><div><h3>CI cost per pipeline</h3><p>What do you pay per pipeline, per month, per engineer? Include queue time, retries, and the cost of a red build.</p></div></div>
+  <div class="item"><div class="check"></div><div class="num">03</div><div><h3>Cache hit rate</h3><p>What percentage of dependency and build-artifact lookups hit the cache? A high hit rate with a slow build is still a problem.</p></div></div>
+  <div class="item"><div class="check"></div><div class="num">04</div><div><h3>Artifact size</h3><p>How large is the build output per commit — oleans, IR, Docker layers, node_modules, test fixtures? Compare it to the source size.</p></div></div>
+  <div class="item"><div class="check"></div><div class="num">05</div><div><h3>Storage amplification</h3><p>How many bytes of build output per byte of source? What is regenerable, what is cacheable, and what is written but never read?</p></div></div>
+  <div class="item"><div class="check"></div><div class="num">06</div><div><h3>Dependency hubs</h3><p>Which ten files or modules have the highest fan-in and fan-out? A change there is a change to everyone downstream.</p></div></div>
+  <div class="item"><div class="check"></div><div class="num">07</div><div><h3>Critical path</h3><p>What is the longest dependency chain, and how does it compare to total work? If the chain is short, more cores help; if it is long, they do not.</p></div></div>
+  <div class="item"><div class="check"></div><div class="num">08</div><div><h3>Rebuild cone</h3><p>How many modules rebuild after a one-line change in your most-imported file? Measure the reverse-dependency closure, not the diff size.</p></div></div>
+  <div class="item"><div class="check"></div><div class="num">09</div><div><h3>Duplicates and generated files</h3><p>How many near-duplicate modules, generated bundles, or copy-pasted files are in the tree? Deduplication is often cheaper than a bigger runner.</p></div></div>
+  <div class="item"><div class="check"></div><div class="num">10</div><div><h3>Instance and global-state debt</h3><p>How many files disable, override, or patch a global default? Every patch is a future rebuild and a future merge conflict.</p></div></div>
+
+  <div class="footer"><span>Built from Source · build-cost audit checklist</span><span>1 / 2</span></div>
+</section>
+
+<section class="page">
+  <div class="kicker">Reference case · the 17M-line Lean build</div>
+  <h2>What the numbers look like at scale</h2>
+  <p class="lede">One real receipt, measured from a clean worktree. Use it to sanity-check your own build.</p>
+
+  <div class="stats">
+    <div class="stat"><strong>17.4M</strong><span>lines rebuilt</span></div>
+    <div class="stat"><strong>47,885</strong><span>modules</span></div>
+    <div class="stat"><strong>114,019</strong><span>build jobs</span></div>
+    <div class="stat"><strong>9 h 07 m</strong><span>wall clock</span></div>
+    <div class="stat"><strong>537 GB</strong><span>written per build</span></div>
+    <div class="stat"><strong>95.5%</strong><span>core utilization</span></div>
+  </div>
+
+  <table>
+    <tr><th>Measure</th><th>Value</th><th>Why it matters</th></tr>
+    <tr><td>Critical path</td><td class="num">~24 min</td><td>Ceiling if you had infinite cores</td></tr>
+    <tr><td>Measured work</td><td class="num">139 core-hours</td><td>More cores only help if the work is parallel</td></tr>
+    <tr><td>IR / oleans</td><td class="num">464 / 73 GB</td><td>Storage amplification, not source size</td></tr>
+    <tr><td>Imports</td><td class="num">494,947</td><td>Graph shape, hubs, and rebuild cones</td></tr>
+    <tr><td>46-core</td><td class="num">262 modules</td><td>The densest part of the graph</td></tr>
+    <tr><td>Instance disables</td><td class="num">18,815</td><td>Generated patches and merge debt</td></tr>
+  </table>
+
+  <div class="callout"><strong>The first question is not “which runner?”</strong> It is “how much work does a change actually trigger?” Measure the rebuild cone before you rent a bigger machine.</div>
+
+  <div class="cta">
+    <h2>Want this run on your repo?</h2>
+    <p>Build &amp; dependency audits from $1,500. Lean verification audits from $2,500. We measure the real build and hand you the receipts.</p>
+    <p><a href="https://maugomez77.github.io/consulting/">maugomez77.github.io/consulting</a> · <a href="https://gomezmusic.gumroad.com/l/17m-line-build">The 17M-Line Build report</a></p>
+  </div>
+
+  <div class="footer"><span>Built from Source · v1.0 · 2026-11-30</span><span>2 / 2</span></div>
+</section>
+
+</body>
+</html>
